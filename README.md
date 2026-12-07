@@ -1,32 +1,18 @@
-# Animal World — Vite
+# Animal World 3.1 — Vite
 
-Jogo educativo de plataforma para praticar nomes de animais em inglês. Projeto feito com Vite + JavaScript puro, sem framework de jogo e sem imagens externas obrigatórias.
+Jogo educativo de plataforma para praticar nomes de animais em inglês. Projeto feito com Vite + JavaScript puro.
 
-## Rodar no computador
+## Publicar pelo navegador (sem VS Code)
 
-1. Instale o **Node.js LTS**: https://nodejs.org/
-2. Extraia a pasta `animal-world-vite`.
-3. Abra a pasta no VS Code.
-4. Abra o terminal dentro da pasta e execute:
-
-```bash
-npm install
-npm run dev
-```
-
-5. Abra o endereço local mostrado pelo Vite (normalmente `http://localhost:5173`).
-
-## Publicar no Vercel
-
-1. Envie todos os arquivos desta pasta para um repositório no GitHub.
-2. No Vercel, escolha **Add New → Project** e importe o repositório.
-3. O Vercel detecta Vite automaticamente. Confira:
+1. Extraia este ZIP no computador.
+2. No GitHub, abra o repositório do Animal World.
+3. Envie os arquivos e pastas que estão dentro de `animal-world-vite`, substituindo os antigos. A estrutura deve manter `index.html`, `package.json` e a pasta `src`.
+4. O Vercel fará um novo deploy automaticamente. Se precisar configurar manualmente:
    - Framework Preset: **Vite**
    - Build Command: `npm run build`
    - Output Directory: `dist`
-4. Clique em **Deploy**.
 
-Não altere os nomes das pastas `src` e dos arquivos de configuração.
+Você não precisa executar `npm install` nem `npm run dev` para publicar pelo GitHub + Vercel. Esses comandos são apenas para testar localmente no computador com Node.js instalado.
 
 ## Controles
 
@@ -35,10 +21,12 @@ Não altere os nomes das pastas `src` e dos arquivos de configuração.
 - Pausar: botão PAUSAR ou `Esc`
 - Celular/tablet: botões na tela
 
-## Como funciona
+## O que inclui
 
 - 20 fases em quatro mundos: floresta, fazenda, oceano e safári.
-- Colete as letras da palavra na ordem correta.
-- Letras distratoras aparecem progressivamente nas fases mais avançadas.
-- Pegue moedas, evite os inimigos, encontre a chave e alcance a porta de saída.
-- O jogo salva o avanço durante a sessão atual. Atualizar a página reinicia a aventura.
+- Letras para formar o nome do animal na ordem correta e letras distratoras nas fases mais avançadas.
+- Barra superior mostrando o progresso das letras.
+- Cronômetro de 20 segundos por fase.
+- Obstáculos baixos para pular e inimigos que patrulham o caminho.
+- Moedas, vidas, chave e porta de saída.
+- Personagem desenhado continuamente; o desenho de cantos arredondados tem alternativa compatível para navegadores sem `CanvasRenderingContext2D.roundRect`.
