@@ -35,7 +35,7 @@ function makeLevel(index){
   // Stepping platforms provide reachable, varied letter positions.
   for(let i=0;i<length;i++){
     const x=startX+i*spacing;
-    const y= tier===0 ? [365,345,365,335,355][i%5] : tier===1 ? [350,315,365,325,350][i%5] : tier===2 ? [330,375,305,355,320][i%5] : [315,355,295,345,305,360,315][i%7];
+    const y= tier===0 ? [365,345,365,335,355][i%5] : tier===1 ? [350,315,365,325,350][i%5] : tier===2 ? [365,380,350,375,360][i%5] : [315,355,295,345,305,360,315][i%7];
     platforms.push({x:x-55,y,w:150,h:18});
   }
   // Extra small ledges add platforming routes without blocking the main path.
@@ -46,7 +46,7 @@ function makeLevel(index){
   letters=[];
   for(let i=0;i<length;i++){
     const p=platforms[i+1];
-    letters.push({char:word[i],x:p.x+75,y:p.y-38,correct:true,got:false,index:i,bob:i*.8});
+    letters.push({char:word[i],x:p.x+75,y:p.y-(tier===2?25:38),correct:true,got:false,index:i,bob:i*.8});
     if(tier>=1 && i<length-1){
       const distract=['X','A','E','O','R','S','T','M'];
       letters.push({char:distract[(index+i*3)%distract.length],x:p.x+245,y:p.y-35,correct:false,got:false,bob:i*.4+2});
@@ -220,7 +220,21 @@ function draw(){
  ctx.fillStyle='#14313a';ctx.fillRect(14,14,140,8);ctx.fillStyle='#f4c95d';ctx.fillRect(14,14,140*(player.x/world.width),8);
  ctx.fillStyle='#15343d';ctx.font='bold 11px Nunito';ctx.fillText('AVANCE',14,36);
 }
-function loop(t){const dt=Math.min(32,t-lastTime||16);lastTime=t;update(dt);draw();requestAnimationFrame(loop)}
+let loopErrorShown=false;
+function loop(t){
+ try{
+   const dt=Math.min(32,Math.max(0,t-(lastTime||t-16)));
+   lastTime=t;
+   update(dt);
+   draw();
+ }catch(err){
+   console.error('Erro no Animal World:',err);
+   running=false;
+   if(!loopErrorShown){loopErrorShown=true;toast('Ocorreu um erro. Reinicie a fase.');}
+ }finally{
+   requestAnimationFrame(loop);
+ }
+}
 function start(){$('startScreen').classList.add('hidden');running=true;paused=false;timeLeft=20;$('timer').textContent='20s';audioCtx?.resume?.()}
 function togglePause(){if(!running&&!paused)return;paused=!paused;$('pauseScreen').classList.toggle('hidden',!paused);$('pauseBtn').textContent=paused?'▶ CONTINUAR':'Ⅱ PAUSAR'}
 function setKey(k,v){if(k==='left')keys.left=v;if(k==='right')keys.right=v;if(k==='jump'&&v)jumpQueued=true}
