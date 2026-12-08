@@ -220,25 +220,7 @@ function draw(){
  ctx.fillStyle='#14313a';ctx.fillRect(14,14,140,8);ctx.fillStyle='#f4c95d';ctx.fillRect(14,14,140*(player.x/world.width),8);
  ctx.fillStyle='#15343d';ctx.font='bold 11px Nunito';ctx.fillText('AVANCE',14,36);
 }
-let loopErrorReported=false;
-function loop(t){
-  const dt=Math.min(32,Math.max(0,t-(lastTime||t-16))||16);
-  lastTime=t;
-  try {
-    update(dt);
-  } catch (err) {
-    console.error('Erro durante a atualização do Animal World:', err);
-    if(!loopErrorReported){toast('Ocorreu um erro nesta atualização. O jogo continua.');loopErrorReported=true;}
-  }
-  try {
-    draw();
-  } catch (err) {
-    console.error('Erro ao desenhar o Animal World:', err);
-    if(!loopErrorReported){toast('Ocorreu um erro visual. O jogo continua.');loopErrorReported=true;}
-  }
-  // Agenda o próximo quadro mesmo se update() ou draw() falharem.
-  requestAnimationFrame(loop);
-}
+function loop(t){const dt=Math.min(32,t-lastTime||16);lastTime=t;update(dt);draw();requestAnimationFrame(loop)}
 function start(){$('startScreen').classList.add('hidden');running=true;paused=false;timeLeft=20;$('timer').textContent='20s';audioCtx?.resume?.()}
 function togglePause(){if(!running&&!paused)return;paused=!paused;$('pauseScreen').classList.toggle('hidden',!paused);$('pauseBtn').textContent=paused?'▶ CONTINUAR':'Ⅱ PAUSAR'}
 function setKey(k,v){if(k==='left')keys.left=v;if(k==='right')keys.right=v;if(k==='jump'&&v)jumpQueued=true}
